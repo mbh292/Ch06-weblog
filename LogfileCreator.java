@@ -9,6 +9,8 @@ import java.util.*;
  */
 public class LogfileCreator
 {
+    private static final int START_YEAR = 2015;
+    private static final int NUM_YEARS = 5;
     private Random rand;
 
     /**
@@ -18,7 +20,7 @@ public class LogfileCreator
     {
         rand = new Random();
     }
-    
+
     /**
      * Create a file of random log entries.
      * @param filename The file to write.
@@ -28,7 +30,7 @@ public class LogfileCreator
     public boolean createFile(String filename, int numEntries)
     {
         boolean success = false;
-        
+
         if(numEntries > 0) {
             try (FileWriter writer = new FileWriter(filename)) {
                 LogEntry[] entries = new LogEntry[numEntries];
@@ -40,24 +42,24 @@ public class LogfileCreator
                     writer.write(entries[i].toString());
                     writer.write('\n');
                 }
-                
+
                 success = true;
             }
             catch(IOException e) {
                 System.err.println("There was a problem writing to " + filename);
             }
-                
+
         }
         return success;
     }
-    
+
     /**
      * Create a single (random) entry for a log file.
      * @return A log entry containing random data.
      */
     public LogEntry createEntry()
     {
-        int year = 2016;
+        int year = START_YEAR + rand.nextInt(NUM_YEARS);
         int month = 1 + rand.nextInt(12);
         // Avoid the complexities of days-per-month.
         int day = 1 + rand.nextInt(28);
